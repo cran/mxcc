@@ -14,8 +14,8 @@ mxpw(n = 1, delta = seq(1, 3, length.out = 100), alpha = 0.0027, type = "V")
   \item{n}{
 A numeric vector specifying the sample sizes. Default is \code{1}.
   }
-  \item{delta}{
-A numeric vector specifying the shift constants for the control chart. Default is \code{seq(1, 3, length.out = 100)}.
+   \item{delta}{
+A numeric vector specifying the shift constants for the control chart. It multiplies \eqn{\sigma^2}{sigma^2} for the V chart and \eqn{\sigma}{sigma} for the VSQ chart; with probability limits, the V chart at \code{delta^2} equals the VSQ chart at \code{delta}. Default is \code{seq(1, 3, length.out = 100)}.
   }
   \item{alpha}{
 A numeric value specifying the significance level (false alarm probability). Default is \code{0.0027}.

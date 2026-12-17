@@ -7,7 +7,7 @@
 #              University of Pannonia, Hungary                                #
 #              kosztyan.zsolt@gtk.uni-pannon.hu                               #
 #                                                                             #
-# Last modified: February 2025                                                  #
+# Last modified: December 2026                                                #
 #-----------------------------------------------------------------------------#
 
 #' @export
@@ -17,13 +17,28 @@ mxrpc <- function(data, alpha = 0.0027, limit = "PCL", chart = "V", summary = FA
   if (!is.data.frame(data)) {
     stop("The input 'data' must be a data frame.")
   }
+  if (!is.numeric(alpha) || length(alpha) != 1 || alpha <= 0 || alpha >= 1) {
+    stop("'alpha' must be a number in (0, 1).")
+  }
+  if (!limit %in% c("PCL", "KCL")) {
+    stop("Invalid limit. Please choose either 'PCL' or 'KCL'.")
+  }
+  if (!all(vapply(data, is.numeric, logical(1)))) {
+    stop("All columns of 'data' must be numeric.")
+  }
+  if (anyNA(data)) {
+    stop("Missing values are not allowed; every subgroup (row) must have the same number of observations.")
+  }
+  if (any(data < 0)) {
+    stop("Observations must be non-negative.")
+  }
 
   m <- nrow(data)
   n <- ncol(data)
 
   v <- numeric(m)
 
-    if (chart == "V") {
+  if (chart == "V") {
     for (i in 1:m) {
       y <- as.numeric(data[i, ])  # Get the row data
       v[i] <- (sum(y^2)) / (3 * n)
@@ -46,7 +61,7 @@ mxrpc <- function(data, alpha = 0.0027, limit = "PCL", chart = "V", summary = FA
       UCL <- mxk(n, alpha, type = "V")$L2 * sig
       CL <- sig
     } else if (limit == "KCL") {
-      LCL <- (1 - mxm(n, alpha, type = "V") * sqrt(2 / (3 * n))) * sig
+      LCL <- max(0, (1 - mxm(n, alpha, type = "V") * sqrt(2 / (3 * n))) * sig)
       UCL <- (1 + mxm(n, alpha, type = "V") * sqrt(2 / (3 * n))) * sig
       CL <- sig
     }
@@ -57,7 +72,7 @@ mxrpc <- function(data, alpha = 0.0027, limit = "PCL", chart = "V", summary = FA
       UCL <- mxk(n, alpha, type = "VSQ")$P4 * (sig)
       CL <- sig
     } else if (limit == "KCL") {
-      LCL <- (1 - (mxm(n, alpha, type = "VSQ") / t) * sqrt(1 - t^2)) * sig
+      LCL <- max(0, (1 - (mxm(n, alpha, type = "VSQ") / t) * sqrt(1 - t^2)) * sig)
       UCL <- (1 + (mxm(n, alpha, type = "VSQ") / t) * sqrt(1 - t^2)) * sig
       CL <- sig
     }
@@ -79,4 +94,3 @@ mxrpc <- function(data, alpha = 0.0027, limit = "PCL", chart = "V", summary = FA
 
   return(invisible(output))
 }
-

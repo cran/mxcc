@@ -1,15 +1,13 @@
 #-----------------------------------------------------------------------------#
-#                                                                             #
-#R Package for Maxwell Control Charts                             #
-#                                                                             #
+#R Package for Maxwell Control Charts                                         #
 #  Written by: Zahid Khan, Zsolt T. Kosztyan                                  #
 #              Department of Quantitative Methods                             #
 #              University of Pannonia, Hungary                                #
 #              kosztyan.zsolt@gtk.uni-pannon.hu                               #
-#                                                                             #
-# Last modified: February 2025                                                  #
+# Last modified: December 2026                                                #
 #-----------------------------------------------------------------------------#
-#A Brief Summary of Control Chart Parameters for real (mxrpc) and simulated  (mxspc) data
+# Brief summary of control chart parameters for real (mxrpc) and simulated (mxspc) data
+
 #' @export
 summary.mxrpc <- function(object, ...) {
   out <- list(
@@ -36,7 +34,7 @@ summary.mxspc <- function(object, ...) {
     lower.limit = round(object$LCL, 4),
     central.limit = round(object$CL, 4),
     upper.limit = round(object$UCL, 4),
-    sigma = round(object$sig, 4),
+    sigma = round(object$sigma, 4),
     limit.type = object$limit,
     chart.type = object$chart,
     plotting.statistic.summary = summary(object$v),
@@ -45,5 +43,3 @@ summary.mxspc <- function(object, ...) {
   class(out) <- "summary.mxspc"
   out
 }
-
-
